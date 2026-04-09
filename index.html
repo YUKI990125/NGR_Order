@@ -262,7 +262,7 @@
     <div class="container">
         <header>
             <h1>王者荣耀世界</h1>
-            <p class="subtitle">内容渠道数据监控中心</p>
+            <p class="subtitle">外渠内容渠道数据监控中心</p>
             <p class="update-time">最后更新时间：<span id="lastUpdate">加载中...</span></p>
         </header>
 
@@ -275,12 +275,12 @@
                     <div class="value" id="overviewNodes">-</div>
                 </div>
                 <div class="overview-item">
-                    <div class="label">内渠安卓总预约量</div>
+                    <div class="label">外渠内容渠道安卓总预约量</div>
                     <div class="value" id="overviewAndroid">-</div>
                     <div class="change" id="overviewAndroidGrowth">-</div>
                 </div>
                 <div class="overview-item">
-                    <div class="label">内渠PC总下载量</div>
+                    <div class="label">外渠内容渠道PC总下载量</div>
                     <div class="value" id="overviewPC">-</div>
                     <div class="change" id="overviewPCGrowth">-</div>
                 </div>
@@ -321,24 +321,24 @@
                 <span class="module-icon">📊</span>
                 <h2 class="module-title">数据模块</h2>
                 <p class="module-description">
-                    实时监控内容渠道的预约量、下载量数据，每日增长趋势分析，渠道占比可视化展示，历史数据对比
+                    实时监控外渠内容渠道的预约量、下载量数据，每日增长趋势分析，渠道占比可视化展示，历史数据对比
                 </p>
                 <div class="module-stats">
                     <div class="stat-item">
                         <div class="stat-value" id="androidReservations">-</div>
-                        <div class="stat-label">内渠安卓端预约</div>
+                        <div class="stat-label">外渠内容渠道安卓端预约</div>
                     </div>
                     <div class="stat-item">
                         <div class="stat-value" id="androidGrowthRate">-</div>
-                        <div class="stat-label">内渠安卓日增长率</div>
+                        <div class="stat-label">外渠内容渠道安卓日增长率</div>
                     </div>
                     <div class="stat-item">
                         <div class="stat-value" id="pcDownloads">-</div>
-                        <div class="stat-label">内渠PC端下载</div>
+                        <div class="stat-label">外渠内容渠道PC端下载</div>
                     </div>
                     <div class="stat-item">
                         <div class="stat-value" id="pcGrowthRate">-</div>
-                        <div class="stat-label">内渠PC日增长率</div>
+                        <div class="stat-label">外渠内容渠道PC日增长率</div>
                     </div>
                 </div>
                 <a href="pages/data.html" class="view-details">查看详情 →</a>
@@ -409,7 +409,7 @@
                 if (dataResponse.ok) {
                     const data = await dataResponse.json();
 
-                    // 内渠安卓端数据
+                    // 外渠内容渠道安卓端数据
                     if (data.android && data.android.latest) {
                         const android = data.android.latest;
                         document.getElementById('androidReservations').textContent =
@@ -417,7 +417,7 @@
                         document.getElementById('overviewAndroid').textContent =
                             formatNumber(android.totalReservations);
 
-                        // 计算内渠安卓日增长率
+                        // 计算外渠内容渠道安卓日增长率
                         if (data.android.history && data.android.history.length > 0) {
                             const firstDay = data.android.history[0].total;
                             const growthRate = ((android.totalReservations - firstDay) / firstDay * 100).toFixed(1);
@@ -426,7 +426,7 @@
                         }
                     }
 
-                    // 内渠PC端数据
+                    // 外渠内容渠道PC端数据
                     if (data.pc && data.pc.latest) {
                         const pc = data.pc.latest;
                         document.getElementById('pcDownloads').textContent =
@@ -434,7 +434,7 @@
                         document.getElementById('overviewPC').textContent =
                             formatNumber(pc.totalDownloads);
 
-                        // 计算内渠PC日增长率
+                        // 计算外渠内容渠道PC日增长率
                         if (data.pc.history && data.pc.history.length > 0) {
                             const firstDay = data.pc.history[0].total;
                             const growthRate = ((pc.totalDownloads - firstDay) / firstDay * 100).toFixed(1);
