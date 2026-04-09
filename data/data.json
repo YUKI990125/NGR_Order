@@ -1,0 +1,91 @@
+{
+  "android": {
+    "latest": {
+      "date": "2026-04-09",
+      "totalReservations": 4819000,
+      "todayGrowth": 4819000,
+      "channels": {
+        "taptap": 2510000,
+        "bilibili": 219000,
+        "haoyou": 1158000,
+        "a4399": 932000
+      },
+      "scores": {
+        "taptap": 7.7,
+        "bilibili": 9.3,
+        "haoyou": 8.3,
+        "a4399": 8.8
+      }
+    },
+    "history": [
+      {
+        "date": "2026-04-09",
+        "total": 4819000,
+        "channels": {
+          "taptap": 2510000,
+          "bilibili": 219000,
+          "haoyou": 1158000,
+          "a4399": 932000
+        }
+      }
+    ],
+    "channelStatus": {
+      "taptap": "✅ 已采集",
+      "bilibili": "✅ 已采集（Puppeteer动态抓取）",
+      "haoyou": "✅ 已采集",
+      "a4399": "✅ 已采集"
+    },
+    "urls": {
+      "taptap": "https://www.taptap.cn/app/744415?os=android",
+      "bilibili": "https://www.biligame.com/detail/?id=112135&spm_id_from=555.224.0.0&sourceFrom=1600820011",
+      "haoyou": "https://www.3839.com/a/138865.htm",
+      "a4399": "https://a.4399.cn/game-id-219971.html"
+    }
+  },
+  "pc": {
+    "latest": {
+      "date": "2026-04-09",
+      "totalDownloads": 42238,
+      "todayGrowth": 42238,
+      "channels": {
+        "taptap": 27000,
+        "bilibili": 0,
+        "haoyou": 15238,
+        "a4399": 0
+      },
+      "scores": {
+        "taptap": 7.6,
+        "haoyou": 8.3,
+        "a4399": 8.8
+      },
+      "reviews": {
+        "taptap": 2792
+      }
+    },
+    "history": [
+      {
+        "date": "2026-04-09",
+        "total": 42238,
+        "channels": {
+          "taptap": 27000,
+          "bilibili": 0,
+          "haoyou": 15238,
+          "a4399": 0
+        }
+      }
+    ],
+    "channelStatus": {
+      "taptap": "✅ 已采集",
+      "bilibili": "⚠️ 无PC端页面",
+      "haoyou": "✅ 已采集（预下载器）",
+      "a4399": "⚠️ 暂无下载量数据"
+    },
+    "urls": {
+      "taptap": "https://www.taptap.cn/app/744415?os=pc",
+      "bilibili": "-",
+      "haoyou": "https://www.3839.com/a/196367.htm",
+      "a4399": "https://www.4399.com/pcgame/game/219971.html"
+    }
+  },
+  "lastUpdate": "2026-04-09T14:51:00"
+}

@@ -1,0 +1,84 @@
+{
+  "content": {
+    "code": 0,
+    "message": "成功",
+    "request_id": "test",
+    "ts": 1775714764302,
+    "data": {
+      "game_base_id": 112135,
+      "title": "王者荣耀世界",
+      "screen_shots": [
+        {
+          "url": "//i0.hdslb.com/bfs/game/56e6cd9dc3abc88619b96175a9a8ca3b3b99b0a4.jpg",
+          "height": 1280,
+          "width": 720
+        },
+        {
+          "url": "//i0.hdslb.com/bfs/game/1b6997c110f429cfa79edd4c2183091960a1d7b3.jpg",
+          "height": 1280,
+          "width": 720
+        },
+        {
+          "url": "//i0.hdslb.com/bfs/game/9845cb5f41783d29e784e1ab29730a668a194fb5.jpg",
+          "height": 1280,
+          "width": 720
+        },
+        {
+          "url": "//i0.hdslb.com/bfs/game/07ddcc798bf0b98e96d1a06442869b3b50b6e1fc.jpg",
+          "height": 1280,
+          "width": 720
+        },
+        {
+          "url": "//i0.hdslb.com/bfs/game/7c5086fc8ba82da6c27f0a2a09518286861bd6b9.jpg",
+          "height": 1280,
+          "width": 720
+        }
+      ],
+      "tag_list": [
+        {
+          "tag_id": "101484810399608196",
+          "name": "角色扮演",
+          "type": 0
+        },
+        {
+          "tag_id": "101523958566292497",
+          "name": "王者荣耀",
+          "type": 1
+        },
+        {
+          "tag_id": "101745287200378180",
+          "name": "多人冒险",
+          "type": 1
+        },
+        {
+          "tag_id": "101492588809667219",
+          "name": "ARPG",
+          "type": 1
+        }
+      ],
+      "dev_introduction": "《王者荣耀世界》是由腾讯天美工作室研发的王者世界多人冒险游戏。\n\n·与英雄同行的王者世界\n你将以元流之子的身份，踏入想象中峡谷之外的王者世界，邂逅熟悉又更真实立体的英雄，与他们并肩作战探索世界，亲历他们的命运弧光，共同书写属于你的王者续章。\n经典英雄角色还原之外，全新原创角色将命运交织、在王者大陆产生新的羁绊与故事。\n\n·广袤生机的王者世界\n承袭王者IP东方幻想美学与世界观，构建奇迹与多元文明交织的宏大世界，在英雄们生活过、并为之战斗过的土地上，打造特色风土人情和自洽的拟真生态；丰富趣味探索解谜点遍布广袤王者大陆，超长探索内容量任你尽情开荒\n\n·多元战斗的王者世界\n王者英雄技能的 3D 演绎和升级，双淬炼自由组合，搭配你的专属战斗策略\n丰富的战斗模式，既能挑战高难度BOSS、大世界畅爽刷怪；也能在操作和策略的博弈中击败对手，感受每一次心跳都紧扣战斗脉搏。\n\n·田园牧歌的王者世界\n百家身份，专属家园，开辟一方天地，游历百态人生，休闲生活也有无限可能；在战火之余，享受王者世界的烟火日常\n\n·同好轻社交的王者世界\n基于兴趣的独特轻社交，在大世界交汇点遇见有趣的灵魂\n与好友一起踏入世界，多人副本、打卡美景、休闲协作……结伴发掘无限可能，共创美好同行时光",
+      "editor_recommend": "",
+      "book_award": "",
+      "qq_group_list": [],
+      "forum_link": "",
+      "android_latest_update": "",
+      "android_version": "",
+      "android_update_time": "",
+      "ios_latest_update": "",
+      "ios_version": "",
+      "ios_update_time": "",
+      "game_weixin_image": "",
+      "game_weibo_url": "",
+      "custom_title": "",
+      "custom_desc": "",
+      "android_latest_update_time": "",
+      "ios_latest_update_time": "",
+      "customer_service_url": "https://bilibiligame.aihelpcn.net/webchatv5/#/bilibiligame_platform_39d418738fd10c47828f973fcbb0c73d?entranceId=E001&applicationName=王者荣耀世界",
+      "desc": "《王者荣耀世界》定档四月！《王者荣耀世界》是由腾讯天美工作室研发的王者世界多人冒险游戏。\n王者荣耀世界承袭王者荣耀IP东方幻想题材与世界观设定，承载玩家与英雄之间的情感共鸣，构建峡谷玩家们虽未曾踏足，却早已熟悉的王者大陆。\n依托王者IP庞大的用户基础与腾讯成熟的运营经验，本作旨在打造兼具多人共玩乐趣与探索英雄故事的王者世界。\n\n玩家将以主角元流之子的身份来到王者大陆，在寻找奇迹的路上，遇见熟悉的王者英雄们，与他们建立羁绊完成一次次成长与冒险；游戏以3D大世界为承载，在英雄技能还原基础上增加了丰富的搭配策略机制，给玩家带来更多立体化的战斗爽快感，同时带来多人协作战斗的乐趣；从王者大陆稷下出发，元流之子们将结识各类志同道合的朋友，在王者大陆上谱写出属于彼此的故事。"
+    }
+  },
+  "comment": {
+    "code": -1203,
+    "message": "invalid request"
+  }
+}

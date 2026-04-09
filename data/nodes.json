@@ -1,0 +1,77 @@
+{
+  "nodes": [
+    {
+      "id": 1,
+      "date": "2026-04-10",
+      "title": "公测开服",
+      "description": "《王者荣耀世界》正式公测，PC端率先上线，移动端云游戏同步开启。游戏支持PC和移动端数据互通，玩家可以跨平台体验王者世界的冒险旅程。",
+      "type": "上线",
+      "channels": ["全平台"],
+      "importance": "high"
+    },
+    {
+      "id": 2,
+      "date": "2026-04-09",
+      "title": "开服福利公布",
+      "description": "官方公布开服福利一览：预约玩家可获得188Q币、绝版皮肤、晶珀、4位英雄（铠、西施、东方曜、蒙犽）。此外还有七日签到奖励、组队预约奖励等多重福利。",
+      "type": "福利",
+      "channels": ["TapTap", "Bilibili", "好游快爆", "4399"],
+      "importance": "medium"
+    },
+    {
+      "id": 3,
+      "date": "2026-04-07",
+      "title": "PC端预下载开启",
+      "description": "游戏PC端预载陆续开启，让玩家在开服后第一时间进入游戏。玩家可通过官网或WeGame平台下载游戏客户端。",
+      "type": "预载",
+      "channels": ["TapTap", "好游快爆", "4399"],
+      "importance": "medium"
+    },
+    {
+      "id": 4,
+      "date": "2026-03-30",
+      "title": "抢注ID开启",
+      "description": "《王者荣耀世界》ID抢注功能开启，玩家可提前注册心仪的游戏昵称，避免开服后抢注。",
+      "type": "预约",
+      "channels": ["TapTap", "好游快爆", "4399"],
+      "importance": "medium"
+    },
+    {
+      "id": 5,
+      "date": "2026-03-02",
+      "title": "官宣定档四月",
+      "description": "腾讯天美正式宣布《王者荣耀世界》定档2026年4月上线。iOS端预约通道同步开启，安卓及PC版本预计随后推出。",
+      "type": "定档",
+      "channels": ["TapTap", "Bilibili", "好游快爆", "4399"],
+      "importance": "high"
+    },
+    {
+      "id": 6,
+      "date": "2026-02-10",
+      "title": "好游快爆专属招募",
+      "description": "好游快爆开启专属资格招募活动，参与招募可赢取争鸣资格（安卓+PC双端）。",
+      "type": "测试",
+      "channels": ["好游快爆"],
+      "importance": "medium"
+    },
+    {
+      "id": 7,
+      "date": "2025-10-19",
+      "title": "预约活动开启",
+      "description": "各大平台开启《王者荣耀世界》预约活动。TapTap、好游快爆、4399等平台均开放预约通道，玩家可提前预约获取游戏资讯。",
+      "type": "预约",
+      "channels": ["TapTap", "好游快爆", "4399"],
+      "importance": "medium"
+    },
+    {
+      "id": 8,
+      "date": "2025-07-20",
+      "title": "先锋测试",
+      "description": "《王者荣耀世界》开启先锋测试，部分玩家获得测试资格，提前体验游戏内容。",
+      "type": "测试",
+      "channels": ["TapTap"],
+      "importance": "medium"
+    }
+  ],
+  "lastUpdate": "2026-04-09T14:29:00"
+}

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>节点模块 - 王者荣耀世界</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #f5576c;
+        }
+        
+        h1 {
+            font-size: 42px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 25px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .back-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+        }
+        
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #f093fb, #f5576c);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 55%;
+        }
+        
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 55%;
+        }
+        
+        .timeline-content {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            position: relative;
+            max-width: 500px;
+            border-left: 4px solid #f5576c;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content {
+            border-left: none;
+            border-right: 4px solid #f5576c;
+        }
+        
+        .timeline-date {
+            font-size: 14px;
+            color: #f5576c;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .timeline-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .timeline-channels {
+            margin-bottom: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        
+        .channel-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .badge-taptap { background: #ffebee; color: #c62828; }
+        .badge-bilibili { background: #fff3e0; color: #e65100; }
+        .badge-haoyou { background: #e8f5e9; color: #2e7d32; }
+        .badge-4399 { background: #e3f2fd; color: #1565c0; }
+        .badge-all { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; }
+        
+        .timeline-type {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #e8f5e9;
+            color: #43a047;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+        
+        .timeline-description {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .no-data {
+            text-align: center;
+            padding: 60px;
+            color: #999;
+            font-size: 18px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            color: #666;
+            font-size: 13px;
+        }
+        
+        .footer h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .footer p {
+            margin: 5px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-item {
+                padding-right: 0;
+                padding-left: 60px;
+                justify-content: flex-start;
+            }
+            
+            .timeline-item:nth-child(even) {
+                padding-left: 60px;
+            }
+            
+            .timeline-content {
+                border-left: 4px solid #f5576c !important;
+                border-right: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📍 节点模块</h1>
+            <a href="../index.html" class="back-link">← 返回首页</a>
+        </div>
+        
+        <div id="timeline" class="timeline">
+            <div class="no-data">加载中...</div>
+        </div>
+        
+        <!-- 数据来源说明 -->
+        <div class="footer">
+            <h3>📡 数据来源说明</h3>
+            <p>节点数据采集自：TapTap、Bilibili、好游快爆、4399游戏盒等平台</p>
+            <p>每个节点会标注发布平台，方便追溯信息来源</p>
+            <p>数据每日10:00自动更新 | 最后更新: <span id="lastUpdate">-</span></p>
+        </div>
+    </div>
+    
+    <script>
+        let allNodes = [];
+        
+        async function loadNodes() {
+            try {
+                const response = await fetch('../data/nodes.json');
+                if (response.ok) {
+                    const data = await response.json();
+                    allNodes = data.nodes || [];
+                    displayNodes(allNodes);
+                    
+                    document.getElementById('lastUpdate').textContent = 
+                        data.lastUpdate || '2026-04-09 14:29';
+                } else {
+                    document.getElementById('timeline').innerHTML = 
+                        '<div class="no-data">暂无节点数据</div>';
+                }
+            } catch (error) {
+                console.error('加载节点数据失败:', error);
+                document.getElementById('timeline').innerHTML = 
+                    '<div class="no-data">数据加载失败</div>';
+            }
+        }
+        
+        function displayNodes(nodes) {
+            const timeline = document.getElementById('timeline');
+            
+            if (nodes.length === 0) {
+                timeline.innerHTML = '<div class="no-data">暂无节点数据</div>';
+                return;
+            }
+            
+            // 按日期降序排序
+            nodes.sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            timeline.innerHTML = nodes.map(node => `
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">${formatDate(node.date)}</div>
+                        <h3 class="timeline-title">${node.title}</h3>
+                        <div class="timeline-channels">
+                            ${getChannelBadges(node.channels || [node.channel])}
+                        </div>
+                        <span class="timeline-type">${node.type}</span>
+                        <p class="timeline-description">${node.description}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function getChannelBadges(channels) {
+            if (!channels || channels.length === 0) return '';
+            
+            return channels.map(ch => {
+                let badgeClass = '';
+                let label = ch;
+                
+                if (ch === '全平台' || ch === 'all') {
+                    badgeClass = 'badge-all';
+                    label = '全平台';
+                } else if (ch === 'TapTap' || ch === 'taptap') {
+                    badgeClass = 'badge-taptap';
+                    label = 'TapTap';
+                } else if (ch === 'Bilibili' || ch === 'bilibili') {
+                    badgeClass = 'badge-bilibili';
+                    label = 'Bilibili';
+                } else if (ch === '好游快爆' || ch === 'haoyou') {
+                    badgeClass = 'badge-haoyou';
+                    label = '好游快爆';
+                } else if (ch === '4399' || ch === 'a4399') {
+                    badgeClass = 'badge-4399';
+                    label = '4399';
+                } else {
+                    badgeClass = 'badge-all';
+                }
+                
+                return `<span class="channel-badge ${badgeClass}">${label}</span>`;
+            }).join('');
+        }
+        
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}年${month}月${day}日`;
+        }
+        
+        // 页面加载时执行
+        loadNodes();
+    </script>
+</body>
+</html>

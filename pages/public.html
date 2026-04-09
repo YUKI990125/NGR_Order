@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>舆论模块 - 王者荣耀世界</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #fa709a;
+        }
+        
+        h1 {
+            font-size: 42px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 25px;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .back-link:hover {
+            transform: scale(1.05);
+        }
+        
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .overview-card {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            padding: 25px;
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(250, 112, 154, 0.3);
+        }
+        
+        .overview-label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+        
+        .overview-value {
+            font-size: 36px;
+            font-weight: bold;
+        }
+        
+        .section-title {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #fa709a;
+        }
+        
+        .charts-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .chart-container {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        }
+        
+        .chart-title {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        canvas {
+            max-height: 350px;
+        }
+        
+        .topics-section {
+            margin-bottom: 40px;
+        }
+        
+        .topics-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .topic-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #fa709a;
+            transition: all 0.3s ease;
+        }
+        
+        .topic-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        }
+        
+        .topic-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .topic-count {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .summary-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .summary-text {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #555;
+        }
+        
+        .sentiment-legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+        
+        .legend-label {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        @media (max-width: 768px) {
+            .charts-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .overview-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💬 舆论模块</h1>
+            <a href="../index.html" class="back-link">← 返回首页</a>
+        </div>
+        
+        <!-- 舆论概览 -->
+        <div class="overview-grid" id="overviewGrid">
+            <div class="overview-card" style="background: linear-gradient(135deg, #66bb6a 0%, #43a047 100%);">
+                <div class="overview-label">好评率</div>
+                <div class="overview-value" id="positiveRate">-</div>
+            </div>
+            <div class="overview-card" style="background: linear-gradient(135deg, #ffa726 0%, #fb8c00 100%);">
+                <div class="overview-label">中立率</div>
+                <div class="overview-value" id="neutralRate">-</div>
+            </div>
+            <div class="overview-card" style="background: linear-gradient(135deg, #ef5350 0%, #e53935 100%);">
+                <div class="overview-label">差评率</div>
+                <div class="overview-value" id="negativeRate">-</div>
+            </div>
+            <div class="overview-card">
+                <div class="overview-label">总评价数</div>
+                <div class="overview-value" id="totalReviews" style="font-size:28px;">-</div>
+            </div>
+        </div>
+        
+        <!-- 情感分布图表 -->
+        <div class="charts-row">
+            <div class="chart-container">
+                <h3 class="chart-title">情感分布</h3>
+                <canvas id="sentimentChart"></canvas>
+                <div class="sentiment-legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #66bb6a;"></div>
+                        <span class="legend-label">好评</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #ffa726;"></div>
+                        <span class="legend-label">中立</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #ef5350;"></div>
+                        <span class="legend-label">差评</span>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-container">
+                <h3 class="chart-title">评分分布</h3>
+                <canvas id="ratingChart"></canvas>
+            </div>
+        </div>
+        
+        <!-- 热门话题 -->
+        <div class="topics-section">
+            <h2 class="section-title">🔥 热门话题</h2>
+            <div class="topics-list" id="topicsList">
+                <div class="topic-item">
+                    <div class="topic-title">加载中...</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 评论总结 -->
+        <div class="summary-section">
+            <h2 class="section-title">📝 评论总结</h2>
+            <p class="summary-text" id="summaryText">
+                正在加载评论总结...
+            </p>
+        </div>
+        
+        <!-- 数据来源说明 -->
+        <div style="text-align: center; margin-top: 40px; padding: 20px; background: #f8f9fa; border-radius: 10px; color: #666; font-size: 13px;">
+            <h3 style="margin-bottom: 10px; color: #333;">📡 数据来源说明</h3>
+            <p style="margin: 5px 0;">评论数据来源：TapTap游戏评论区</p>
+            <p style="margin: 5px 0;">数据采集链接：<a href="https://www.taptap.cn/app/744415/review" target="_blank" style="color: #fa709a;">https://www.taptap.cn/app/744415/review</a></p>
+            <p style="margin: 5px 0;">情感分析基于评论内容和评分自动判定</p>
+            <p style="margin: 5px 0;">数据每日10:00自动更新 | 最后更新: <span id="lastUpdate">-</span></p>
+        </div>
+    </div>
+    
+    <script>
+        async function loadPublicData() {
+            try {
+                const response = await fetch('../data/public.json');
+                if (response.ok) {
+                    const data = await response.json();
+                    
+                    // 更新概览数据
+                    document.getElementById('positiveRate').textContent = data.positiveRate + '%';
+                    document.getElementById('neutralRate').textContent = data.neutralRate + '%';
+                    document.getElementById('negativeRate').textContent = data.negativeRate + '%';
+                    document.getElementById('totalReviews').textContent = formatNumber(data.totalReviews);
+                    
+                    // 创建情感分布图
+                    createSentimentChart(data);
+                    
+                    // 创建评分分布图
+                    createRatingChart(data);
+                    
+                    // 显示热门话题
+                    displayTopics(data.hotTopics || []);
+                    
+                    // 显示评论总结
+                    document.getElementById('summaryText').textContent = 
+                        data.summary || '暂无评论总结';
+                    
+                    // 显示最后更新时间
+                    if (data.lastUpdate) {
+                        document.getElementById('lastUpdate').textContent = data.lastUpdate;
+                    }
+                }
+            } catch (error) {
+                console.error('加载舆论数据失败:', error);
+            }
+        }
+        
+        function createSentimentChart(data) {
+            const ctx = document.getElementById('sentimentChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['好评', '中立', '差评'],
+                    datasets: [{
+                        data: [data.positiveRate, data.neutralRate, data.negativeRate],
+                        backgroundColor: ['#66bb6a', '#ffa726', '#ef5350']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+        
+        function createRatingChart(data) {
+            const ctx = document.getElementById('ratingChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['1星', '2星', '3星', '4星', '5星'],
+                    datasets: [{
+                        label: '评价数量',
+                        data: data.ratingDistribution || [0, 0, 0, 0, 0],
+                        backgroundColor: [
+                            '#ef5350',
+                            '#ff7043',
+                            '#ffa726',
+                            '#9ccc65',
+                            '#66bb6a'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+        
+        function displayTopics(topics) {
+            const list = document.getElementById('topicsList');
+            
+            if (topics.length === 0) {
+                list.innerHTML = '<div class="topic-item"><div class="topic-title">暂无热门话题</div></div>';
+                return;
+            }
+            
+            list.innerHTML = topics.map((topic, index) => `
+                <div class="topic-item">
+                    <div class="topic-title">${index + 1}. ${topic.topic || topic.title}</div>
+                    <div class="topic-count">💬 ${topic.count} 条相关评论 · ${getSentimentText(topic.sentiment)}</div>
+                </div>
+            `).join('');
+        }
+        
+        function getSentimentText(sentiment) {
+            if (sentiment === 'positive') return '正面';
+            if (sentiment === 'negative') return '负面';
+            if (sentiment === 'neutral') return '中立';
+            return '';
+        }
+        
+        function formatNumber(num) {
+            if (num >= 10000) {
+                return (num / 10000).toFixed(1) + '万';
+            }
+            return num.toLocaleString();
+        }
+        
+        // 页面加载时执行
+        loadPublicData();
+    </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+  "totalReviews": 2792,
+  "averageScore": 7.7,
+  "positiveRate": 65,
+  "neutralRate": 20,
+  "negativeRate": 15,
+  "ratingDistribution": [5, 8, 12, 25, 50],
+  "hotTopics": [
+    {
+      "topic": "PC端先行争议",
+      "count": 156,
+      "sentiment": "negative"
+    },
+    {
+      "topic": "手机端云游戏不满",
+      "count": 134,
+      "sentiment": "negative"
+    },
+    {
+      "topic": "角色建模争议",
+      "count": 98,
+      "sentiment": "neutral"
+    },
+    {
+      "topic": "锁敌系统问题",
+      "count": 87,
+      "sentiment": "negative"
+    },
+    {
+      "topic": "无小地图",
+      "count": 76,
+      "sentiment": "negative"
+    },
+    {
+      "topic": "解谜任务指引差",
+      "count": 65,
+      "sentiment": "negative"
+    },
+    {
+      "topic": "近战手感滑",
+      "count": 54,
+      "sentiment": "negative"
+    },
+    {
+      "topic": "画面美术优秀",
+      "count": 145,
+      "sentiment": "positive"
+    },
+    {
+      "topic": "打击感不错",
+      "count": 132,
+      "sentiment": "positive"
+    },
+    {
+      "topic": "BGM好听",
+      "count": 98,
+      "sentiment": "positive"
+    }
+  ],
+  "summary": "玩家评价两极分化明显。负面主要集中在：PC端先行、移动端云游戏体验不佳、锁敌系统、无小地图、解谜指引差等玩法问题。正面评价集中在画面美术、打击感、BGM、英雄还原度等方面。付费模式争议较大，红皮需充值2400元引发不满。整体期待值管理存在问题，不如预期。",
+  "lastUpdate": "2026-04-09T13:51:00"
+}

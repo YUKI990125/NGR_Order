@@ -1,0 +1,18 @@
+{
+  "name": "honor-of-kings-world-monitor",
+  "version": "1.0.0",
+  "description": "王者荣耀世界数据监控系统",
+  "main": "scripts/update-all.js",
+  "scripts": {
+    "update": "node scripts/update-all.js",
+    "update:nodes": "node scripts/nodes-scraper.js",
+    "update:data": "node scripts/data-scraper.js",
+    "update:activities": "node scripts/activities-scraper.js",
+    "update:public": "node scripts/public-scraper.js"
+  },
+  "dependencies": {
+    "puppeteer": "^21.0.0"
+  },
+  "author": "",
+  "license": "MIT"
+}

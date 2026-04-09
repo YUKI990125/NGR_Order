@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>王者荣耀世界 - 数据监控中心</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+            padding: 30px;
+        }
+        
+        h1 {
+            font-size: 56px;
+            font-weight: bold;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+        
+        .update-time {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 35px;
+            margin-bottom: 40px;
+        }
+        
+        .module-card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .module-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+        
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+        }
+        
+        .module-card:nth-child(1)::before {
+            background: linear-gradient(90deg, #f093fb, #f5576c);
+        }
+        
+        .module-card:nth-child(2)::before {
+            background: linear-gradient(90deg, #4facfe, #00f2fe);
+        }
+        
+        .module-card:nth-child(3)::before {
+            background: linear-gradient(90deg, #43e97b, #38f9d7);
+        }
+        
+        .module-card:nth-child(4)::before {
+            background: linear-gradient(90deg, #fa709a, #fee140);
+        }
+        
+        .module-icon {
+            font-size: 56px;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .module-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .module-description {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            min-height: 60px;
+        }
+        
+        .module-stats {
+            display: flex;
+            justify-content: space-around;
+            padding: 25px 0;
+            border-top: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2a5298;
+            margin-bottom: 8px;
+        }
+        
+        .stat-label {
+            font-size: 13px;
+            color: #999;
+        }
+        
+        .view-details {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-size: 15px;
+        }
+        
+        .view-details:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(30, 60, 114, 0.3);
+        }
+        
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            padding: 25px;
+            opacity: 0.8;
+            font-size: 14px;
+        }
+        
+        .today-overview {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .today-overview h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .overview-item {
+            text-align: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .overview-item .label {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .overview-item .value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2a5298;
+        }
+
+        .overview-item .change {
+            font-size: 12px;
+            color: #43a047;
+            margin-top: 5px;
+        }
+
+        .data-sources {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+            color: white;
+        }
+
+        .data-sources h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .sources-list {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+
+        .source-item {
+            padding: 8px 20px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 968px) {
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 40px;
+            }
+            
+            .module-title {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>王者荣耀世界</h1>
+            <p class="subtitle">数据监控中心</p>
+            <p class="update-time">最后更新时间：<span id="lastUpdate">加载中...</span></p>
+        </header>
+
+        <!-- 今日概览 -->
+        <div class="today-overview" id="todayOverview">
+            <h3>📊 今日概览</h3>
+            <div class="overview-grid">
+                <div class="overview-item">
+                    <div class="label">已确认节点</div>
+                    <div class="value" id="overviewNodes">-</div>
+                </div>
+                <div class="overview-item">
+                    <div class="label">安卓总预约数</div>
+                    <div class="value" id="overviewAndroid">-</div>
+                    <div class="change" id="overviewAndroidGrowth">-</div>
+                </div>
+                <div class="overview-item">
+                    <div class="label">PC下载量</div>
+                    <div class="value" id="overviewPC">-</div>
+                    <div class="change" id="overviewPCGrowth">-</div>
+                </div>
+                <div class="overview-item">
+                    <div class="label">进行中活动</div>
+                    <div class="value" id="overviewActivities">-</div>
+                </div>
+                <div class="overview-item">
+                    <div class="label">好评率</div>
+                    <div class="value" id="overviewPositive">-</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modules-grid">
+            <!-- 节点模块 -->
+            <div class="module-card" onclick="location.href='pages/nodes.html'">
+                <span class="module-icon">📍</span>
+                <h2 class="module-title">节点模块</h2>
+                <p class="module-description">
+                    追踪游戏重大节点事件：预约、测试、参展等关键时间点，覆盖TapTap、Bilibili、好游快爆、4399四大渠道
+                </p>
+                <div class="module-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalNodes">-</div>
+                        <div class="stat-label">总节点数</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="latestNode">-</div>
+                        <div class="stat-label">最新节点</div>
+                    </div>
+                </div>
+                <a href="pages/nodes.html" class="view-details">查看详情 →</a>
+            </div>
+            
+            <!-- 数据模块 -->
+            <div class="module-card" onclick="location.href='pages/data.html'">
+                <span class="module-icon">📊</span>
+                <h2 class="module-title">数据模块</h2>
+                <p class="module-description">
+                    实时监控预约量、下载量数据，每日增长趋势分析，渠道占比可视化展示，历史数据对比
+                </p>
+                <div class="module-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="androidReservations">-</div>
+                        <div class="stat-label">安卓端预约</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="androidGrowthRate">-</div>
+                        <div class="stat-label">安卓日增长率</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="pcDownloads">-</div>
+                        <div class="stat-label">PC端下载</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="pcGrowthRate">-</div>
+                        <div class="stat-label">PC日增长率</div>
+                    </div>
+                </div>
+                <a href="pages/data.html" class="view-details">查看详情 →</a>
+            </div>
+            
+            <!-- 活动模块 -->
+            <div class="module-card" onclick="location.href='pages/activities.html'">
+                <span class="module-icon">🎉</span>
+                <h2 class="module-title">活动模块</h2>
+                <p class="module-description">
+                    监控有奖活动和社区活动，自动识别进行中和已结束活动，提供活动入口直达链接
+                </p>
+                <div class="module-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="activeActivities">-</div>
+                        <div class="stat-label">进行中活动</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalActivities">-</div>
+                        <div class="stat-label">总活动数</div>
+                    </div>
+                </div>
+                <a href="pages/activities.html" class="view-details">查看详情 →</a>
+            </div>
+            
+            <!-- 舆论模块 -->
+            <div class="module-card" onclick="location.href='pages/public.html'">
+                <span class="module-icon">💬</span>
+                <h2 class="module-title">舆论模块</h2>
+                <p class="module-description">
+                    TapTap评论区舆情分析，情感分布统计，热门话题追踪，评论趋势总结
+                </p>
+                <div class="module-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="positiveRate">-</div>
+                        <div class="stat-label">好评率</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalReviews">-</div>
+                        <div class="stat-label">总评价数</div>
+                    </div>
+                </div>
+                <a href="pages/public.html" class="view-details">查看详情 →</a>
+            </div>
+        </div>
+        
+        <div class="data-sources">
+            <h3>📡 数据来源</h3>
+            <div class="sources-list">
+                <span class="source-item">TapTap</span>
+                <span class="source-item">Bilibili</span>
+                <span class="source-item">好游快爆</span>
+                <span class="source-item">4399</span>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>数据每日10:00自动更新 | 数据采集系统 v1.0</p>
+        </div>
+    </div>
+    
+    <script>
+        // 加载统计数据
+        async function loadStats() {
+            try {
+                // 加载数据模块统计
+                const dataResponse = await fetch('data/data.json');
+                if (dataResponse.ok) {
+                    const data = await dataResponse.json();
+
+                    // 安卓端数据
+                    if (data.android && data.android.latest) {
+                        const android = data.android.latest;
+                        document.getElementById('androidReservations').textContent =
+                            formatNumber(android.totalReservations);
+                        document.getElementById('overviewAndroid').textContent =
+                            formatNumber(android.totalReservations);
+
+                        // 计算安卓日增长率
+                        if (data.android.history && data.android.history.length > 0) {
+                            const firstDay = data.android.history[0].total;
+                            const growthRate = ((android.totalReservations - firstDay) / firstDay * 100).toFixed(1);
+                            document.getElementById('androidGrowthRate').textContent = growthRate > 0 ? '+' + growthRate + '%' : growthRate + '%';
+                            document.getElementById('overviewAndroidGrowth').textContent = '日增长率: ' + (growthRate > 0 ? '+' + growthRate + '%' : growthRate + '%');
+                        }
+                    }
+
+                    // PC端数据
+                    if (data.pc && data.pc.latest) {
+                        const pc = data.pc.latest;
+                        document.getElementById('pcDownloads').textContent =
+                            formatNumber(pc.totalDownloads);
+                        document.getElementById('overviewPC').textContent =
+                            formatNumber(pc.totalDownloads);
+
+                        // 计算PC日增长率
+                        if (data.pc.history && data.pc.history.length > 0) {
+                            const firstDay = data.pc.history[0].total;
+                            const growthRate = ((pc.totalDownloads - firstDay) / firstDay * 100).toFixed(1);
+                            document.getElementById('pcGrowthRate').textContent = growthRate > 0 ? '+' + growthRate + '%' : growthRate + '%';
+                            document.getElementById('overviewPCGrowth').textContent = '日增长率: ' + (growthRate > 0 ? '+' + growthRate + '%' : growthRate + '%');
+                        }
+                    }
+
+                    document.getElementById('lastUpdate').textContent =
+                        data.lastUpdate ? data.lastUpdate.replace('T', ' ').substring(0, 16) : '暂无数据';
+                }
+
+                // 加载节点统计
+                const nodesResponse = await fetch('data/nodes.json');
+                if (nodesResponse.ok) {
+                    const nodesData = await nodesResponse.json();
+                    const nodesCount = nodesData.nodes?.length || 0;
+                    document.getElementById('totalNodes').textContent = nodesCount;
+                    document.getElementById('overviewNodes').textContent = nodesCount;
+
+                    // 显示最新节点
+                    if (nodesData.nodes && nodesData.nodes.length > 0) {
+                        document.getElementById('latestNode').textContent =
+                            nodesData.nodes[0].title.substring(0, 6) + '...';
+                    }
+                }
+
+                // 加载活动统计
+                const activitiesResponse = await fetch('data/activities.json');
+                if (activitiesResponse.ok) {
+                    const activitiesData = await activitiesResponse.json();
+                    const activeCount = activitiesData.activeCount || 0;
+                    document.getElementById('activeActivities').textContent = activeCount;
+                    document.getElementById('totalActivities').textContent =
+                        activitiesData.totalCount || 0;
+                    document.getElementById('overviewActivities').textContent = activeCount;
+                }
+
+                // 加载舆论统计
+                const publicResponse = await fetch('data/public.json');
+                if (publicResponse.ok) {
+                    const publicData = await publicResponse.json();
+                    const positiveRate = publicData.positiveRate || 0;
+                    document.getElementById('positiveRate').textContent = positiveRate + '%';
+                    document.getElementById('totalReviews').textContent =
+                        formatNumber(publicData.totalReviews || 0);
+                    document.getElementById('overviewPositive').textContent = positiveRate + '%';
+                }
+            } catch (error) {
+                console.error('加载统计数据失败:', error);
+                document.getElementById('lastUpdate').textContent = '暂无数据';
+            }
+        }
+        
+        function formatNumber(num) {
+            if (num >= 10000) {
+                return (num / 10000).toFixed(1) + '万';
+            }
+            return num.toLocaleString();
+        }
+        
+        // 页面加载时执行
+        loadStats();
+    </script>
+</body>
+</html>
