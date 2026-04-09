@@ -57,6 +57,34 @@
             transform: scale(1.05);
         }
         
+        .export-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            justify-content: center;
+        }
+        
+        .export-btn {
+            padding: 10px 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+        
+        .export-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .export-btn:active {
+            transform: scale(0.95);
+        }
+        
         .platform-section {
             margin-bottom: 50px;
             padding: 30px;
@@ -280,19 +308,23 @@
         <div class="header">
             <h1>📊 数据模块</h1>
             <a href="../index.html" class="back-link">← 返回首页</a>
+            <div class="export-buttons">
+                <button class="export-btn" onclick="exportToCSV()">📥 导出CSV</button>
+                <button class="export-btn" onclick="exportToJSON()">📥 导出JSON</button>
+            </div>
         </div>
         
-        <!-- 安卓端数据 -->
+        <!-- 内渠安卓端数据 -->
         <div class="platform-section android">
             <h2 class="platform-title">
                 <span class="platform-icon">📱</span>
-                安卓端数据
+                内渠安卓端数据
             </h2>
             
-            <!-- 安卓日增长率单独一行 -->
+            <!-- 内渠安卓日增长率单独一行 -->
             <div class="growth-rate-row">
                 <div class="growth-rate-card">
-                    <div class="stat-label">安卓日增长率</div>
+                    <div class="stat-label">内渠安卓日增长率</div>
                     <div class="stat-value" id="androidGrowthRate">-</div>
                     <div class="stat-change">相对首日数据</div>
                 </div>
@@ -328,17 +360,17 @@
             
             <div class="charts-grid">
                 <div class="chart-container">
-                    <h3 class="chart-title">安卓端渠道预约占比</h3>
+                    <h3 class="chart-title">内渠安卓端渠道预约占比</h3>
                     <canvas id="androidPieChart"></canvas>
                 </div>
                 <div class="chart-container">
-                    <h3 class="chart-title">安卓端渠道预约趋势</h3>
+                    <h3 class="chart-title">内渠安卓端渠道预约趋势</h3>
                     <canvas id="androidLineChart"></canvas>
                 </div>
             </div>
             
-            <!-- 安卓端历史数据表格 -->
-            <h3 class="chart-title" style="margin-top: 30px;">安卓端历史数据记录</h3>
+            <!-- 内渠安卓端历史数据表格 -->
+            <h3 class="chart-title" style="margin-top: 30px;">内渠安卓端历史数据记录</h3>
             <div style="overflow-x: auto; margin-top: 15px;">
                 <table class="data-table">
                     <thead>
@@ -359,17 +391,17 @@
             </div>
         </div>
         
-        <!-- PC端数据 -->
+        <!-- 内渠PC端数据 -->
         <div class="platform-section pc">
             <h2 class="platform-title">
                 <span class="platform-icon">💻</span>
-                PC端数据
+                内渠PC端数据
             </h2>
             
-            <!-- PC日增长率单独一行 -->
+            <!-- 内渠PC日增长率单独一行 -->
             <div class="growth-rate-row">
                 <div class="growth-rate-card">
-                    <div class="stat-label">PC日增长率</div>
+                    <div class="stat-label">内渠PC日增长率</div>
                     <div class="stat-value" id="pcGrowthRate">-</div>
                     <div class="stat-change">相对首日数据</div>
                 </div>
@@ -400,17 +432,17 @@
             
             <div class="charts-grid">
                 <div class="chart-container">
-                    <h3 class="chart-title">PC端渠道下载占比</h3>
+                    <h3 class="chart-title">内渠PC端渠道下载占比</h3>
                     <canvas id="pcPieChart"></canvas>
                 </div>
                 <div class="chart-container">
-                    <h3 class="chart-title">PC端渠道下载趋势</h3>
+                    <h3 class="chart-title">内渠PC端渠道下载趋势</h3>
                     <canvas id="pcLineChart"></canvas>
                 </div>
             </div>
             
-            <!-- PC端历史数据表格 -->
-            <h3 class="chart-title" style="margin-top: 30px;">PC端历史数据记录</h3>
+            <!-- 内渠PC端历史数据表格 -->
+            <h3 class="chart-title" style="margin-top: 30px;">内渠PC端历史数据记录</h3>
             <div style="overflow-x: auto; margin-top: 15px;">
                 <table class="data-table">
                     <thead>
@@ -434,13 +466,13 @@
         <!-- 数据来源说明 -->
         <div class="footer">
             <h3>📡 数据来源说明</h3>
-            <p><strong>安卓端预约数据：</strong></p>
+            <p><strong>内渠安卓端预约数据：</strong></p>
             <p>• TapTap: <a href="https://www.taptap.cn/app/744415?os=android" target="_blank">https://www.taptap.cn/app/744415</a></p>
             <p>• Bilibili: <a href="https://www.biligame.com/detail/?id=112135" target="_blank">https://www.biligame.com/detail/?id=112135</a> （Puppeteer动态抓取）</p>
             <p>• 好游快爆: <a href="https://www.3839.com/a/138865.htm" target="_blank">https://www.3839.com/a/138865.htm</a></p>
             <p>• 4399: <a href="https://a.4399.cn/game-id-219971.html" target="_blank">https://a.4399.cn/game-id-219971.html</a></p>
             <br>
-            <p><strong>PC端下载数据：</strong></p>
+            <p><strong>内渠PC端下载数据：</strong></p>
             <p>• TapTap: <a href="https://www.taptap.cn/app/744415?os=pc" target="_blank">https://www.taptap.cn/app/744415</a> （暂无下载量数据）</p>
             <p>• Bilibili: 无PC端页面</p>
             <p>• 好游快爆: <a href="https://www.3839.com/a/196367.htm" target="_blank">https://www.3839.com/a/196367.htm</a></p>
@@ -453,6 +485,82 @@
     <script>
         let androidData = null;
         let pcData = null;
+        
+        // 导出CSV功能
+        function exportToCSV() {
+            if (!androidData && !pcData) {
+                alert('数据未加载，请稍后重试');
+                return;
+            }
+            
+            let csvContent = '\ufeff'; // UTF-8 BOM
+            
+            // 安卓端数据
+            if (androidData && androidData.history) {
+                csvContent += '安卓端预约数据\n';
+                csvContent += '日期,TapTap,Bilibili,好游快爆,4399,总计,日增长\n';
+                
+                const reversedHistory = [...androidData.history].reverse();
+                reversedHistory.forEach((data, index) => {
+                    const prevData = reversedHistory[index + 1];
+                    const growth = prevData ? data.total - prevData.total : data.total;
+                    
+                    csvContent += `${data.date},${data.channels.taptap},${data.channels.bilibili},${data.channels.haoyou},${data.channels.a4399},${data.total},${growth}\n`;
+                });
+                
+                csvContent += '\n';
+            }
+            
+            // PC端数据
+            if (pcData && pcData.history) {
+                csvContent += 'PC端下载数据\n';
+                csvContent += '日期,TapTap,Bilibili,好游快爆,4399,总计,日增长\n';
+                
+                const reversedHistory = [...pcData.history].reverse();
+                reversedHistory.forEach((data, index) => {
+                    const prevData = reversedHistory[index + 1];
+                    const growth = prevData ? data.total - prevData.total : data.total;
+                    
+                    csvContent += `${data.date},${data.channels.taptap},${data.channels.bilibili},${data.channels.haoyou},${data.channels.a4399},${data.total},${growth}\n`;
+                });
+            }
+            
+            // 下载文件
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', `王者荣耀世界数据_${new Date().toISOString().split('T')[0]}.csv`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+        
+        // 导出JSON功能
+        function exportToJSON() {
+            if (!androidData && !pcData) {
+                alert('数据未加载，请稍后重试');
+                return;
+            }
+            
+            const exportData = {
+                exportTime: new Date().toISOString(),
+                android: androidData,
+                pc: pcData
+            };
+            
+            const jsonContent = JSON.stringify(exportData, null, 2);
+            const blob = new Blob([jsonContent], { type: 'application/json;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', `王者荣耀世界数据_${new Date().toISOString().split('T')[0]}.json`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
         
         async function loadData() {
             try {

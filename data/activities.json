@@ -168,9 +168,35 @@
       "channels": ["王者荣耀手游"],
       "keywords": ["联动", "限定", "道具"],
       "link": "王者荣耀手游活动页面"
+    },
+    {
+      "id": 14,
+      "title": "【已开奖】晒心愿清单，赢惊喜奖励！（含春节表情包彩蛋）",
+      "type": "community",
+      "description": "春节晒心愿清单活动，记录2026年心愿，赢取王者荣耀世界周边",
+      "reward": "定制鼠标垫（2个）、角色马口铁徽章随机（3个）、身份证卡套+英雄小卡随机（5套）",
+      "status": "ended",
+      "startTime": "2026-02-11",
+      "endTime": "2026-02-24",
+      "channels": ["TapTap"],
+      "keywords": ["已开奖", "春节", "心愿清单"],
+      "link": "https://www.taptap.cn/moment/770678372379397923"
+    },
+    {
+      "id": 15,
+      "title": "【已开奖】预约进行中|分享预约截图赢王者荣耀世界精美周边",
+      "type": "reward",
+      "description": "分享预约截图关注账号，参与抽奖赢取Q币和精美周边",
+      "reward": "20 Q币（10名）、王者荣耀世界马口铁系列徽章随机（12名）",
+      "status": "ended",
+      "startTime": "2025-04-22",
+      "endTime": "2025-05-10",
+      "channels": ["TapTap"],
+      "keywords": ["已开奖", "预约", "周边"],
+      "link": "https://www.taptap.cn/moment/663705407943869945"
     }
   ],
   "activeCount": 9,
-  "totalCount": 13,
-  "lastUpdate": "2026-04-09T15:03:00"
+  "totalCount": 15,
+  "lastUpdate": "2026-04-09T18:52:00"
 }
